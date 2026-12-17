@@ -1,6 +1,6 @@
 # Welcome to Lust
 
-Lust is a strongly typed, Lua-inspired scripting language implemented in Rust. It combines Lua's approachable syntax and expressive scripting feel with Rust-grade static safety, an ergonomic embedding API, and a high-performance trace-based JIT compiler.
+Lust is a strongly typed, Lua-inspired scripting language implemented in Rust. It combines Lua's approachable syntax and expressive scripting feel with Rust-grade static safety, an ergonomic embedding API, a Cranelift MIR JIT compiler, and native AOT compilation (`--backend rust`, `--backend c`, `--backend zig`).
 
 Many scripting languages suffer from silent bugs due to pervasive dynamic typing, unexpected `nil`/`null`/`undefined` errors, or unchecked dictionary lookups. Lust addresses these challenges directly:
 
@@ -18,7 +18,7 @@ Many scripting languages suffer from silent bugs due to pervasive dynamic typing
 | **Static Types & Inference** | Declare types with `:` or let the typechecker infer them from context. |
 | **Unified `is` Operator** | Check types, narrow union types, and destructure enum variants cleanly in conditionals. |
 | **Safe `as` Casting** | Fallible downcasting from `unknown` returns `Option<T>` without runtime crashes. |
-| **Trace-Based JIT** | Hot loops compile into native x64 machine code via `dynasm-rs`. |
+| **Cranelift JIT & Native AOT** | Typed MIR compiles to native machine code via Cranelift (with OSR) or ahead-of-time via Rust (`#![no_std]`), C11, and Zig backends. |
 | **Deterministic Memory** | Reference counting frees resources immediately; a fallback cycle collector cleans up graphs. |
 | **Cooperative Multitasking** | Built-in `task` module provides coroutine scheduling with structured diagnostics. |
 | **First-Class Embedding** | Rich Rust embedding bindings (`EmbeddedProgram`), C FFI (`lust_ffi.h`), and native extension loading. |
